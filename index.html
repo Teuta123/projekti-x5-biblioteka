@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteka e Shkollës</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>📚 Biblioteka e Shkollës</h1>
+    <p>Regjistri i librave të bibliotekës</p>
+  </header>
+
+  <main>
+    <!-- Statistikat -->
+    <section class="statistikat" aria-label="Statistikat">
+      <div class="kutia"><span id="stat-libra">0</span><small>tituj</small></div>
+      <div class="kutia"><span id="stat-kopje">0</span><small>kopje gjithsej</small></div>
+      <div class="kutia"><span id="stat-mesatarja">0</span><small>kopje mesatarisht për titull</small></div>
+      <div class="kutia"><span id="stat-vjetri">–</span><small>libri më i vjetër</small></div>
+    </section>
+
+    <!-- Formulari për shtim dhe ndryshim -->
+    <section class="karta">
+      <h2 id="titulli-formes">Shto libër</h2>
+      <form id="forma" novalidate>
+        <div class="fushat">
+          <label>Titulli *
+            <input id="titulli" maxlength="200" placeholder="p.sh. Kështjella">
+          </label>
+          <label>Autori *
+            <input id="autori" maxlength="100" placeholder="p.sh. Ismail Kadare">
+          </label>
+          <label>Kategoria *
+            <select id="kategoria"></select>
+          </label>
+          <label>ISBN (13 shifra)
+            <input id="isbn" inputmode="numeric" maxlength="13" placeholder="opsionale">
+          </label>
+          <label>Viti i botimit
+            <input id="viti" type="number" placeholder="p.sh. 1970">
+          </label>
+          <label>Kopje *
+            <input id="kopje" type="number" value="1">
+          </label>
+        </div>
+        <div class="butonat">
+          <button type="submit" id="ruaj">Ruaj librin</button>
+          <button type="button" id="anulo" class="dyte" hidden>Anulo ndryshimin</button>
+        </div>
+        <p id="mesazhi" role="status"></p>
+      </form>
+    </section>
+
+    <!-- Lista e librave -->
+    <section class="karta">
+      <h2>Librat</h2>
+      <div class="filtrat">
+        <input type="search" id="kerko" placeholder="Kërko sipas titullit ose autorit…">
+        <select id="filtri-kategoria"></select>
+      </div>
+      <div class="tabela-mbeshtjellese">
+        <table>
+          <thead>
+            <tr><th>Titulli</th><th>Autori</th><th>Kategoria</th><th>Viti</th><th>Kopje</th><th>Veprimet</th></tr>
+          </thead>
+          <tbody id="lista"></tbody>
+        </table>
+      </div>
+      <p id="bosh" hidden>Nuk u gjet asnjë libër.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Projekt mësimor · X-5 · Të gjitha të dhënat janë fiktive · Licenca MIT</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
