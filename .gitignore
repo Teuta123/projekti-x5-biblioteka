@@ -1,0 +1,11 @@
+# Sekretet dhe konfigurimet lokale (nuk publikohen)
+.env
+config.php
+
+# Skedarët e sistemit dhe të editorit
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Paketat (nëse shtohen më vonë)
+node_modules/
