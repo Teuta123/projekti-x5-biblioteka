@@ -1,0 +1,33 @@
+// ERD i bibliotekës – kodi për dbdiagram.io
+Table kategoria {
+  kategoria_id int [pk, increment]
+  emri varchar(50) [not null, unique]
+}
+
+Table libri {
+  libri_id int [pk, increment]
+  titulli varchar(200) [not null]
+  autori varchar(100) [not null]
+  isbn char(13) [unique]
+  viti_botimit smallint [note: '>= 1000']
+  kopje int [not null, default: 1, note: '0 deri 50']
+  kategoria_id int [not null, ref: > kategoria.kategoria_id]
+}
+
+Table anetari {
+  anetari_id int [pk, increment]
+  emri varchar(50) [not null]
+  mbiemri varchar(50) [not null]
+  klasa varchar(10) [not null]
+  email varchar(100) [unique]
+}
+
+// Tabela ndërmjetëse e N:M libri – anetari, me atributet e veta
+Table huazimi {
+  huazim_id int [pk, increment]
+  libri_id int [not null, ref: > libri.libri_id]
+  anetari_id int [not null, ref: > anetari.anetari_id]
+  data_huazimit date [not null]
+  afati date [not null]
+  data_kthimit date
+}
