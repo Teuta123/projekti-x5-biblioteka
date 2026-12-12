@@ -1,0 +1,110 @@
+/* Ngjyrat kryesore */
+:root {
+  --kryesore: #0e6e73;
+  --e-erret: #1b2233;
+  --sfondi: #f3f6f5;
+  --kufiri: #d5ddda;
+  --gabim: #b42318;
+  --sukses: #1c7c3a;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  background: var(--sfondi);
+  color: var(--e-erret);
+  line-height: 1.5;
+}
+
+header {
+  background: var(--kryesore);
+  color: #fff;
+  padding: 20px 24px;
+}
+header h1 { margin: 0; font-size: 26px; }
+header p { margin: 4px 0 0; opacity: .9; }
+
+main {
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 0 16px;
+  display: grid;
+  gap: 20px;
+}
+main > * { min-width: 0; }   /* që tabela e gjerë të mos e zgjerojë faqen në telefon */
+
+.karta {
+  background: #fff;
+  border: 1px solid var(--kufiri);
+  border-radius: 12px;
+  padding: 20px;
+}
+h2 { margin-top: 0; font-size: 20px; }
+
+/* Statistikat: 4 kuti në rresht, 2 në telefon */
+.statistikat {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.kutia {
+  background: #fff;
+  border: 1px solid var(--kufiri);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+}
+.kutia span { display: block; font-size: 26px; font-weight: 700; color: var(--kryesore); }
+.kutia small { color: #5a6472; }
+
+/* Formulari */
+.fushat {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+input, select, button {
+  font: inherit;
+  padding: 9px 11px;
+  border: 1px solid #c9d2cf;
+  border-radius: 8px;
+  background: #fff;
+}
+input:focus, select:focus { outline: 2px solid var(--kryesore); border-color: var(--kryesore); }
+input.gabim { border-color: var(--gabim); background: #fff5f4; }
+
+.butonat { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+button { background: var(--kryesore); color: #fff; border: 0; cursor: pointer; font-weight: 600; }
+button:hover { filter: brightness(1.1); }
+button.dyte { background: #e3e8e7; color: var(--e-erret); }
+button.fshij { background: var(--gabim); }
+button.vogel { padding: 5px 10px; font-size: 14px; }
+
+#mesazhi { min-height: 24px; margin: 10px 0 0; font-weight: 600; }
+#mesazhi.sukses { color: var(--sukses); }
+#mesazhi.gabim { color: var(--gabim); white-space: pre-line; }
+
+/* Filtrat dhe tabela */
+.filtrat { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.filtrat input { flex: 2; min-width: 200px; }
+.filtrat select { flex: 1; min-width: 160px; }
+
+.tabela-mbeshtjellese { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #e5eaea; }
+th { font-size: 14px; color: #5a6472; }
+td.veprimet { white-space: nowrap; }
+td.veprimet button { margin-right: 6px; }
+
+footer { text-align: center; color: #5a6472; font-size: 14px; padding: 10px 16px 30px; }
+
+/* Telefoni */
+@media (max-width: 700px) {
+  .statistikat { grid-template-columns: repeat(2, 1fr); }
+  .fushat { grid-template-columns: 1fr; }
+  header h1 { font-size: 22px; }
+}
