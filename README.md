@@ -3,7 +3,7 @@
 Aplikacion web për regjistrin e librave të bibliotekës së shkollës: shto, ndrysho, fshij, kërko dhe filtro librat, dhe shih statistikat.
 Projekti përfundimtar · Zhvillues i aplikacioneve softuerike · X-5 · 2026/2027 · **shembull**
 
-🔗 **Aplikacioni online:** `https://<emri-perdoruesit>.github.io/projekti-x5-biblioteka/`
+🔗 **Aplikacioni online:** `https://Teuta123.github.io/projekti-x5-biblioteka/`
 
 ![Pamja e aplikacionit](docs/screenshot.png)
 
